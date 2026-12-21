@@ -123,6 +123,15 @@ ${urls}
 }
 
 async function main() {
+  const sitemapPath = resolve(PUBLIC_DIR, 'sitemap.xml');
+
+  // public/sitemap.xml is managed by the SEO team. Avoid overwriting it during
+  // automated runs unless a manual regeneration is explicitly forced.
+  if (existsSync(sitemapPath) && !process.argv.includes('--force')) {
+    console.log('ℹ️  public/sitemap.xml already exists (SEO-managed). Skipping auto-generation. Run with --force to overwrite.');
+    return;
+  }
+
   console.log('🔍 Fetching WordPress slugs...');
   const { blog: blogSlugs, news: newsSlugs } = await fetchWpSlugs();
 
@@ -136,7 +145,7 @@ async function main() {
   }
 
   const xml = generateSitemapXml(routes);
-  writeFileSync(resolve(PUBLIC_DIR, 'sitemap.xml'), xml, 'utf-8');
+  writeFileSync(sitemapPath, xml, 'utf-8');
   console.log('✅ sitemap.xml generated at public/sitemap.xml');
 
 
