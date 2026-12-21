@@ -1,0 +1,1 @@
+import{t as e}from"./PostDetail-Bx4CV3kq.js";import{r as t}from"./react-vendor-DAWn8szQ.js";var n=t();function r(){return n.jsx(e,{categoryId:3,backLink:`/news/`,backLabel:`Back to News`,listLink:`/news/`,listLabel:`View All News`,routePrefix:`news`})}export{r as default};

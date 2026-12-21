@@ -1,0 +1,1 @@
+import{t as e}from"./PostDetail-Bx4CV3kq.js";import{r as t}from"./react-vendor-DAWn8szQ.js";var n=t();function r(){return n.jsx(e,{categoryId:4,backLink:`/blogs/`,backLabel:`Back to Blog`,listLink:`/blogs/`,listLabel:`View All Blogs`,routePrefix:`blog`})}export{r as default};
